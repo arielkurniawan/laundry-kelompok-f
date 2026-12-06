@@ -11,43 +11,37 @@
 ...
 
                 <tbody>
-                @forelse ($services as $s)
-                    <tr class="border-b">
-                        <td class="py-2">{{ $s->nama }}</td>
-                        <td>Rp {{ number_format($s->harga_per_kg, 0, ',', '.') }}</td>
-                        <td class="space-x-2">
-                            <a href="{{ route('services.edit', $s) }}" class="text-indigo-600">Edit</a>
-                            <form action="{{ route('services.destroy', $s) }}" method="POST" class="inline"
-                                  onsubmit="return confirm('Hapus layanan ini?')">
-                                @csrf @method('DELETE')
-                                <button class="text-red-600">Hapus</button>
-                            </form>
-                        </td>
-                    </tr>
-                @empty
-                    <tr><td colspan="3" class="py-4 text-center text-gray-500">Belum ada data.</td></tr>
-                @endforelse
+                    @forelse ($services as $service)
+                        <tr>
+                            <td>{{ $service->nama }}</td>
+
+                            <td>{{ $service->harga }}</td>
+
+                            <td>
+                                {{ $service->created_at }}
+                            </td>
+
+                            <td>
+                                <form action="{{ route('services.destroy', $service->id) }}"
+                                      method="POST">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit" class="text-red-600">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="py-4 text-center text-gray-500">
+                                Belum ada data.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
-            <div class="mt-4">{{ $services->links() }}</div>
         </div>
     </div>
-</x-app-layout>
-                        <td class="space-x-2">
-                            <a href="{{ route('services.edit', $s) }}" class="text-indigo-600">Edit</a>
-                            <form action="{{ route('services.destroy', $s) }}" method="POST" class="inline"
-                                  onsubmit="return confirm('Hapus layanan ini?')">
-                                @csrf @method('DELETE')
-                                <button class="text-red-600">Hapus</button>
-                            </form>
-                        </td>
-                    </tr>
-                @empty
-                    <tr><td colspan="4" class="py-4 text-center text-gray-500">Belum ada data.</td></tr>
-                @endforelse
-                </tbody>
-            </table>
-            <div class="mt-4">{{ $services->links() }}</div>
-        </div>
-    </div>
-</x-app-layout>
+</x-app-layout> 
