@@ -2,63 +2,50 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Service;
 use Illuminate\Http\Request;
 
 class ServiceController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    private function rules(): array
+    {
+        return [
+            'nama'         => 'required|string|max:100',
+            'harga_per_kg' => 'required|integer|min:0',
+        ];
+    }
+
     public function index()
     {
-        //
+        $services = Service::latest()->paginate(10);
+        return view('services.index', compact('services'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('services.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        Service::create($request->validate($this->rules()));
+        return redirect()->route('services.index')->with('success', 'Layanan berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit(Service $service)
     {
-        //
+        return view('services.edit', compact('service'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, Service $service)
     {
-        //
+        $service->update($request->validate($this->rules()));
+        return redirect()->route('services.index')->with('success', 'Layanan berhasil diperbarui.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy(Service $service)
     {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        $service->delete();
+        return redirect()->route('services.index')->with('success', 'Layanan berhasil dihapus.');
     }
 }
